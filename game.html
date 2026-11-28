@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>게임 | 나의 작은 공간</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav aria-label="주 메뉴"><a class="logo" href="index.html">🍊 나의 작은 공간</a>
+        <div class="links"><a href="index.html">홈</a><a href="game.html" class="active" aria-current="page">게임</a><a
+                href="about.html">나의 소개</a><a href="directions.html">오시는길</a></div>
+    </nav>
+</header>
+<main><span class="tag">PLAY TIME 🎮</span>
+    <p class="eyebrow">잠깐 쉬어 가고 싶을 때</p>
+    <h1>즐거운 게임</h1>
+    <p class="sub">1부터 100 사이의 숫자를 맞혀 보세요.</p>
+    <section class="panel"><h2>숫자 맞히기</h2>
+        <p>숫자를 입력하면 정답이 더 큰지 작은지 알려 드려요.</p>
+        <form id="guessForm"><label for="guess">예상 숫자 </label><input id="guess" type="number" min="1" max="100"
+                                                                     required>
+            <button>확인</button>
+        </form>
+        <p id="result" aria-live="polite">도전해 보세요!</p>
+        <button id="reset" type="button">새 게임</button>
+    </section>
+    <script>let answer, tries;
+    const r = document.getElementById('result'), g = document.getElementById('guess');
+
+    function reset() {
+        answer = Math.floor(Math.random() * 100) + 1;
+        tries = 0;
+        g.value = '';
+        g.disabled = false;
+        r.textContent = '도전해 보세요!'
+    }
+
+    document.getElementById('guessForm').onsubmit = e => {
+        e.preventDefault();
+        let n = Number(g.value);
+        if (!Number.isInteger(n) || n < 1 || n > 100) return;
+        tries++;
+        r.textContent = n === answer ? `정답입니다! ${tries}번 만에 맞혔어요.` : n < answer ? '더 큰 숫자예요!' : '더 작은 숫자예요!';
+        if (n === answer) g.disabled = true
+    };
+    document.getElementById('reset').onclick = reset;
+    reset();</script>
+</main>
+<footer>MY LITTLE SPACE · 나의 작은 공간</footer>
+</body>
+</html>
